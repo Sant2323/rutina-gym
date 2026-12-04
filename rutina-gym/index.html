@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi rutina de gimnasio</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+  <div class="top"><h1>Mi rutina</h1><div class="tb"><button class="btn" id="impBtn">📥 Importar</button><button class="btn" id="reset"></button></div></div>
+  <div class="wk"><div class="wkt"><span id="wkl">Progreso semanal</span><b id="wkp">0%</b></div><div class="bar"><i id="wkb"></i></div></div>
+  <div class="panel" id="imp" hidden>
+    <h2>Importar rutina</h2>
+    <p>Pegá tu rutina con este formato: <b>#</b> día, <b>##</b> subdivisión, <b>-</b> ejercicio. Si la tenés desordenada, copiá el prompt, pasáselo a una IA junto con tu rutina y pegá acá lo que te devuelva.</p>
+    <textarea id="impText" placeholder="# Día 1&#10;## Calentamiento&#10;- 5 min cinta&#10;## Pecho&#10;- Press banca 4x10&#10;# Día 2&#10;## Piernas&#10;- Sentadilla 4x8"></textarea>
+    <label><input type="radio" name="impMode" value="add" checked> Agregar a mi rutina actual</label>
+    <label><input type="radio" name="impMode" value="replace"> Reemplazar todo lo que hay ahora</label>
+    <div class="row"><button class="btn main" id="impGo">Cargar rutina</button><button class="btn" id="impCopy">📋 Copiar prompt para IA</button><button class="btn" id="impClose">Cerrar</button></div>
+    <div id="impMsg" role="status"></div>
+    <details id="impDet"><summary>Ver prompt para la IA</summary><textarea id="promptText" readonly></textarea></details>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="day"></div>
+  <p class="hint">Tocá un ejercicio para tacharlo. Deslizá el dedo a los costados para cambiar de día. Tip: pegá varias líneas en “Agregar ejercicio” y se crea uno por línea. Todo se guarda solo en este dispositivo.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
