@@ -1,4 +1,4 @@
-const CACHE='rutina-gym-v1';
+const CACHE='rutina-gym-v2';
 const FILES=['./','index.html','estilos.css','app.js','manifest.json','icon-192.png','icon-512.png'];
 
 self.addEventListener('install',e=>{
