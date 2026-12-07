@@ -1,7 +1,7 @@
 {
   "name": "Mi rutina de gimnasio",
   "short_name": "Rutina",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f5f1",
