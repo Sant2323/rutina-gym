@@ -128,7 +128,23 @@ function render(){
   });
   const ns=el('button','btn main','+ Nueva subdivisión');ns.id='newsec';
   ns.onclick=()=>{const id=uid();d.sections.push({id,name:'Nueva sección',items:[]});editing='s'+id;save();render();};
-  root.appendChild(ns);
+  const cp=el('button','btn','📋 Copiar ejercicios del día');cp.id='copyday';
+  cp.onclick=async()=>{
+    const txt=['# '+d.name].concat(d.sections.flatMap(s=>['## '+s.name,...s.items.map(i=>'- '+i.text)])).join('\n');
+    let ok=false;
+    try{await navigator.clipboard.writeText(txt);ok=true;}
+    catch(e){
+      const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);ta.select();
+      try{ok=document.execCommand('copy');}catch(_){}
+      ta.remove();
+    }
+    cp.textContent=ok?'✓ Copiado':'No se pudo copiar';
+    setTimeout(()=>{cp.textContent='📋 Copiar ejercicios del día';},2000);
+  };
+  const endrow=el('div','endrow');endrow.id='endrow';
+  endrow.append(ns,cp);
+  root.appendChild(endrow);
   progress();
   window.scrollTo(0,keepY);
   const f=root.querySelector('input[data-focus]');if(f){f.focus();f.select();}
@@ -227,7 +243,7 @@ function movePH(y){
   if(kind==='sec'){
     const secs=[...dayEl.querySelectorAll('.sec')].filter(s=>s!==node);
     const after=secs.find(s=>{const r=s.getBoundingClientRect();return y<r.top+r.height/2;});
-    const ref=after||document.getElementById('newsec');
+    const ref=after||document.getElementById('endrow');
     if(ph.parentNode!==dayEl||ph.nextSibling!==ref)dayEl.insertBefore(ph,ref);
   }else{
     const secs=[...dayEl.querySelectorAll('.sec')].filter(s=>s!==node);

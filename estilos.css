@@ -77,3 +77,4 @@ html,body{overflow-x:hidden}
 .sec.drag{border-radius:14px}
 .ph{border:2px dashed var(--accent);border-radius:12px;opacity:.55}
 body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.endrow{display:flex;gap:8px;flex-wrap:wrap}
