@@ -1,4 +1,4 @@
-const CACHE = 'rutina-v3';
+const CACHE = 'rutina-v4';
 const FILES = ['./', './index.html', './estilos.css', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 // Netlify puede redirigir (/index.html -> /). Una respuesta "redirigida" guardada
