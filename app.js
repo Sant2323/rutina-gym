@@ -279,26 +279,39 @@ document.addEventListener('pointercancel',()=>endDrag(true));
 
 // importar rutina
 const $=id=>document.getElementById(id);
-const PROMPT=`Actuá como un formateador de texto. Te voy a pasar mi rutina de gimnasio. Tu única tarea es reorganizarla en el formato indicado, SIN cambiar, resumir, agregar ni quitar nada: mantené exactamente mis palabras, nombres, series, repeticiones, pesos, notas y el orden original.
+const PROMPT=`Actuá como un formateador de texto y asistente de entrenamiento. Te voy a pasar mi rutina de gimnasio. Tu tarea tiene dos partes:
+
+PARTE 1 - ESTRUCTURA: reorganizá la rutina en el formato indicado SIN cambiar, resumir ni quitar nada. Mantené exactamente mis palabras, nombres de ejercicios, series, repeticiones, pesos, notas y el orden original.
+
+PARTE 2 - MÚSCULOS: a cada ejercicio agregale al final, después de una barra " | ", los músculos que trabaja. Esta es la ÚNICA cosa que podés agregar.
 
 Reglas de formato:
 - Cada día de entrenamiento va en una línea que empieza con “# ” seguido del nombre del día tal como lo escribí (ej: # Lunes - Pecho y tríceps).
 - Cada subdivisión dentro de un día (bloques como Calentamiento, Pecho, Core, Estiramiento, o el título de cada grupo muscular o circuito) va en una línea que empieza con “## ”.
-- Cada ejercicio va en una línea que empieza con “- ”, con su texto completo (series, repeticiones, peso, descanso, notas) en esa misma línea.
+- Cada ejercicio va en una línea que empieza con “- ”, con su texto completo (series, repeticiones, peso, descanso, notas) tal como lo escribí, seguido de “ | ” y la información de músculos.
 - Si un día no tiene subdivisiones, poné igualmente los ejercicios directamente debajo del día con “- ”.
-- Si algo no es día, subdivisión ni ejercicio (aclaraciones generales), ponelo como ejercicio con “- ” en el lugar donde aparece, sin modificarlo.
-- No uses negritas, tablas, numeración, emojis ni otro formato. No escribas introducciones ni comentarios: devolvé solo el texto estructurado, dentro de un único bloque de código para que pueda copiarlo.
+- Si algo no es día, subdivisión ni ejercicio (aclaraciones generales), ponelo como ejercicio con “- ” en el lugar donde aparece, sin modificarlo y sin información de músculos.
+- No uses negritas, tablas, numeración, emojis ni otro formato. No uses el símbolo “|” para nada más que separar el ejercicio de sus músculos.
+- No escribas introducciones ni comentarios: devolvé solo el texto estructurado, dentro de un único bloque de código para que pueda copiarlo.
+
+Reglas para los músculos (sé exacto y específico, nunca genérico):
+- Formato: Principal: <grupo> (<músculo específico>); Secundarios: <grupo> (<músculo específico>), <grupo> (<músculo específico>)
+- Cada músculo va SIEMPRE con el grupo muscular general y, entre paréntesis, el músculo específico. Nunca pongas solo “Pecho” o solo “Brazos”: escribí por ejemplo “Pecho (pectoral mayor, porción clavicular)” o “Brazos (tríceps braquial, cabeza larga)”.
+- En el paréntesis usá el nombre anatómico del músculo y, cuando corresponda, la porción o cabeza que más trabaja el ejercicio (clavicular o esternal, cabeza larga o lateral, deltoides anterior, medio o posterior, etc.).
+- “Principal” es el músculo que más trabaja el ejercicio. “Secundarios” son los que ayudan o estabilizan de forma importante. Si no hay secundarios relevantes, escribí “Secundarios: ninguno relevante”.
+- Si el ejercicio es de cardio, movilidad o estiramiento, usá el mismo formato con lo que corresponda (por ejemplo: Principal: Piernas (cuádriceps, isquiotibiales); Secundarios: Pantorrillas (gastrocnemio)).
+- Si el nombre del ejercicio puede significar variantes distintas, elegí la interpretación más común, sin modificar el texto del ejercicio.
 
 Ejemplo de salida:
 # Día 1
 ## Calentamiento
-- 5 min cinta
+- 5 min cinta | Principal: Piernas (cuádriceps, isquiotibiales); Secundarios: Pantorrillas (gastrocnemio), Glúteos (glúteo mayor)
 ## Pecho
-- Press banca 4x10
-- Aperturas 3x12
+- Press banca 4x10 | Principal: Pecho (pectoral mayor, porción esternal); Secundarios: Hombros (deltoides anterior), Brazos (tríceps braquial)
+- Aperturas con mancuernas 3x12 | Principal: Pecho (pectoral mayor, porción esternal y clavicular); Secundarios: Hombros (deltoides anterior)
 # Día 2
 ## Piernas
-- Sentadilla 4x8
+- Sentadilla 4x8 | Principal: Piernas (cuádriceps); Secundarios: Glúteos (glúteo mayor), Piernas (isquiotibiales), Core (erectores espinales)
 
 Esta es mi rutina:
 [PEGÁ ACÁ TU RUTINA]`;
@@ -317,8 +330,12 @@ function parseRoutine(text){
     else{
       const t=l.replace(/^([-*•]|\d+[.)])\s+/,'').trim();
       if(!t)return;
+      let text=t,note='';
+      const p=t.match(/^(.*?)\s*\|\s*(.*)$/);
+      if(p){text=p[1].trim();note=p[2].trim();}
+      if(!text)return;
       if(!s)newSec();
-      s.items.push({id:uid(),text:t,note:'',done:false});
+      s.items.push({id:uid(),text,note,done:false});
     }
   });
   return days;
